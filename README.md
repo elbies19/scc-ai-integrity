@@ -68,10 +68,22 @@ Answers are saved under each question's `saveAs` name (`how`, `basedOn`, `offens
 In a Canvas page, switch to the HTML editor and add:
 
 ```html
-<iframe src="https://elbies19.github.io/scc-ai-integrity/" title="Academic Integrity Decision Tree" width="100%" height="1000" style="border:none;"></iframe>
+<iframe src="https://elbies19.github.io/scc-ai-integrity/" title="Academic Integrity Decision Tree" width="100%" height="1000" style="border:none;" allow="clipboard-write"></iframe>
 ```
 
 Canvas doesn't resize iframes to fit their content, so the height is fixed. 1000px fits the longest step ("Have a conversation with the student," with the message template). Shorter steps will show some empty space below.
+
+`allow="clipboard-write"` lets the Copy button use the clipboard directly from inside the frame. If Canvas strips it, Copy falls back to the older copy method, which still works in most browsers.
+
+### Embed mode
+
+When the tool loads inside an iframe, it switches to embed mode on its own:
+
+- The page background turns white to match Canvas, and the outer padding shrinks.
+- The kicker and title are hidden visually (the Canvas page has its own title) but stay in the page for screen readers. The intro and footer still show.
+- Moving to a new step scrolls that step's heading into view on the Canvas page, not just inside the frame.
+
+Add `?embed=1` to the URL to preview embed mode in a normal tab, or `?embed=0` to turn it off inside a frame.
 
 ## Accessibility
 
